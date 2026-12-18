@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pulp: #f1e7d4;
+  --color-pulp-2: #e6d8be;
+  --color-pulp-3: #d8c7a6;
+  --color-ink: #14261a;
+  --color-leaf: #24513a;
+  --color-leaf-2: #4e8a5e;
+  --color-haldi: #e39a0c;
+  --color-terra: #b5461f;
+  --color-clay: #6b5c46;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Tiro Devanagari Hindi", Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f1e7d4;
+  color: #14261a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: #e39a0c;
+  color: #14261a;
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.deva {
+  font-family: var(--font-deva);
+  font-weight: 400;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 120, "SOFT" 0, "WONK" 1;
+}
+
+/* the plate numeral: outlined catalogue figure */
+.figure-out {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(20, 38, 26, 0.32);
+}
+
+.figure-out-light {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(241, 231, 212, 0.4);
+}
+
+.leader {
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
+}
+
+.rule-seed {
+  background-image: radial-gradient(circle at 4px 50%, #e39a0c 0 3px, transparent 3.5px);
+  background-size: 14px 100%;
+  background-repeat: repeat-x;
+}
+
+/* thin custom scrollbar inside slides */
+.slide-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 106, 84, 0.4) transparent;
+}
+.slide-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.slide-scroll::-webkit-scrollbar-thumb {
+  background: rgba(122, 106, 84, 0.35);
+  border-radius: 99px;
+}
+
+/* every slide's blocks settle into place, staggered like seed dropped in soil */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slide-stage > * > * {
+  animation: rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slide-stage > * > *:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.slide-stage > * > *:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.slide-stage > * > *:nth-child(4) {
+  animation-delay: 0.21s;
+}
+.slide-stage > * > *:nth-child(5) {
+  animation-delay: 0.27s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
